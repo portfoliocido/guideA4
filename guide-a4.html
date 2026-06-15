@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio A4 - Année 4 L'Autonomie</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .header p { font-size: 1.3em; opacity: 0.95; margin-bottom: 15px; }
+        .header .subtitle { font-size: 0.95em; opacity: 0.85; font-style: italic; }
+
+        .content { padding: 50px 40px; }
+
+        .contexte {
+            background: #eef3fb;
+            border-left: 5px solid #1e3c72;
+            padding: 20px;
+            margin-bottom: 40px;
+            border-radius: 5px;
+        }
+
+        .contexte h3 { color: #1e3c72; margin-bottom: 10px; }
+
+        .domaine { margin-bottom: 60px; }
+
+        .domaine-header {
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .domaine-header h2 { font-size: 1.8em; margin: 0; }
+        .domaine-icon { font-size: 2.5em; min-width: 60px; }
+
+        .domaine.d1 .domaine-header { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
+        .domaine.d2 .domaine-header { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .domaine.d3 .domaine-header { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .domaine.d4 .domaine-header { background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); }
+
+        .questions {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #1e3c72;
+        }
+
+        .domaine.d2 .questions { border-left-color: #f5576c; }
+        .domaine.d3 .questions { border-left-color: #11998e; }
+        .domaine.d4 .questions { border-left-color: #764ba2; }
+
+        .questions h4 { color: #1e3c72; margin-bottom: 15px; font-size: 1.1em; }
+        .domaine.d2 .questions h4 { color: #f5576c; }
+        .domaine.d3 .questions h4 { color: #0d7a70; }
+        .domaine.d4 .questions h4 { color: #764ba2; }
+
+        .questions ol { padding-left: 25px; }
+        .questions li { margin-bottom: 12px; line-height: 1.6; }
+
+        .niveau {
+            margin-bottom: 40px;
+            padding: 25px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: #fafafa;
+            transition: all 0.3s ease;
+        }
+
+        .niveau:hover { border-color: #1e3c72; background: #f5f8ff; box-shadow: 0 5px 15px rgba(30, 60, 114, 0.1); }
+        .domaine.d2 .niveau:hover { border-color: #f5576c; }
+        .domaine.d3 .niveau:hover { border-color: #11998e; }
+        .domaine.d4 .niveau:hover { border-color: #764ba2; }
+
+        .niveau-titre { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+
+        .niveau-numero {
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+
+        .domaine.d2 .niveau-numero { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .domaine.d3 .niveau-numero { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .domaine.d4 .niveau-numero { background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); }
+
+        .niveau h4 { margin: 0; font-size: 1.2em; color: #333; }
+
+        .niveau-subtitle {
+            color: #666;
+            font-size: 0.95em;
+            font-style: italic;
+            margin-bottom: 15px;
+            padding-left: 47px;
+        }
+
+        .niveau-definition {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 3px solid #1e3c72;
+        }
+
+        .domaine.d2 .niveau-definition { border-left-color: #f5576c; }
+        .domaine.d3 .niveau-definition { border-left-color: #11998e; }
+        .domaine.d4 .niveau-definition { border-left-color: #764ba2; }
+
+        .niveau-definition strong { color: #1e3c72; display: block; margin-bottom: 5px; }
+        .domaine.d2 .niveau-definition strong { color: #f5576c; }
+        .domaine.d3 .niveau-definition strong { color: #0d7a70; }
+        .domaine.d4 .niveau-definition strong { color: #764ba2; }
+
+        .indicateurs { margin-bottom: 15px; }
+
+        .indicateurs h5 {
+            color: #1e3c72;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .domaine.d2 .indicateurs h5 { color: #f5576c; }
+        .domaine.d3 .indicateurs h5 { color: #0d7a70; }
+        .domaine.d4 .indicateurs h5 { color: #764ba2; }
+
+        .indicateurs ul { padding-left: 20px; list-style: none; }
+        .indicateurs li { margin-bottom: 6px; font-size: 0.95em; line-height: 1.5; }
+        .indicateurs li:before { content: "✓ "; color: #4caf50; font-weight: bold; margin-right: 8px; }
+        .indicateurs li.non:before { content: "✗ "; color: #f44336; }
+
+        .exemple {
+            background: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 3px;
+            font-size: 0.95em;
+            font-style: italic;
+        }
+
+        .exemple strong { color: #ffa500; display: block; margin-bottom: 5px; font-style: normal; }
+
+        .curseur {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 10px 15px;
+            margin-top: 15px;
+            border-radius: 3px;
+            font-size: 0.9em;
+            font-weight: 500;
+            color: #2e7d32;
+        }
+
+        .footer {
+            background: #f5f5f5;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 2px solid #e0e0e0;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .footer p { margin-bottom: 10px; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; }
+            .niveau { page-break-inside: avoid; }
+        }
+
+        @media (max-width: 768px) {
+            .content { padding: 30px 20px; }
+            .header { padding: 40px 20px; }
+            .header h1 { font-size: 2em; }
+            .domaine-header { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ PORTFOLIO A4</h1>
+            <p>L'AUTONOMIE — Consultations entières, transmission, identité</p>
+            <p class="subtitle">Votre guide pour explorer et documenter votre maturité clinique</p>
+        </div>
+
+        <div class="content">
+            <div class="contexte">
+                <h3>📍 CONTEXTE DE CETTE ANNÉE</h3>
+                <p>Conduite de consultations entières, psychosomatique, tutorat/intégration des A3.</p>
+                <p style="margin-top: 10px; color: #1e3c72;"><strong>Cette année vous transforme :</strong> vous menez des soins de bout en bout, vous adaptez votre raisonnement en temps réel, vous accueillez la charge émotionnelle des patients, vous commencez à transmettre, et vous affirmez votre identité en intégrant la critique. C'est le passage du praticien en formation au praticien autonome.</p>
+            </div>
+
+            <!-- DOMAINE 1 -->
+            <div class="domaine d1">
+                <div class="domaine-header">
+                    <div class="domaine-icon">🧠</div>
+                    <h2>Domaine 1 : Raisonnement en temps réel (le Dual Process)</h2>
+                </div>
+
+                <div class="questions">
+                    <h4>❓ Questions de guidage</h4>
+                    <ol>
+                        <li>Raconte un soin (ou un cas théorique complexe) où ton hypothèse diagnostique initiale s'est avérée fausse en cours de route.</li>
+                        <li>Quel signal précis (palpatoire, verbal, intuitif) t'a fait douter de ton plan de traitement ?</li>
+                        <li>Comment as-tu réussi à articuler ton bagage théorique avec ce nouveau signal perçu en temps réel ?</li>
+                        <li>Comment as-tu assumé et géré ce "changement de cap" face au patient ?</li>
+                        <li>En quoi cette flexibilité cognitive définit-elle pour toi la véritable expertise clinique ?</li>
+                    </ol>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">1</div><h4>RÉCIT DESCRIPTIF</h4></div>
+                    <div class="niveau-subtitle">Vous racontez le changement de diagnostic sans l'analyser.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous décrivez le soin et le fait que votre hypothèse était fausse, sans explorer le signal qui vous a alerté ni la manière dont vous avez réajusté votre raisonnement.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous décrivez le cas ("Je pensais à un problème lombaire mais c'était autre chose")</li>
+                            <li>Vous mentionnez que ça a changé en cours de route</li>
+                            <li>Vous restez sur le récit des faits</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous ne nommez pas le signal qui vous a fait douter</li>
+                            <li>Vous n'expliquez pas comment vous avez réarticulé votre raisonnement</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Au début je pensais à un blocage lombaire mécanique, et finalement en cours de soin je me suis rendu compte que ce n'était pas ça. J'ai dû changer mon traitement."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous racontez le changement sans l'analyser.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">2</div><h4>CONSTAT / BILAN</h4></div>
+                    <div class="niveau-subtitle">Vous repérez le signal qui vous a alerté et mesurez le réajustement.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous identifiez le signal précis (palpatoire, verbal, intuitif) qui a remis en cause votre plan, et vous constatez comment vous avez changé de cap.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous nommez le signal ("À la palpation, le tissu ne réagissait pas comme attendu")</li>
+                            <li>Vous mesurez ce qu'il a déclenché ("Ça ne collait pas avec mon hypothèse")</li>
+                            <li>Vous décrivez le changement opéré ("J'ai réorienté vers une piste viscérale")</li>
+                            <li>Vous constatez le résultat de ce changement</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous n'expliquez pas comment théorie et perception ont dialogué</li>
+                            <li>Vous ne reliez pas cela à une définition de l'expertise</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Le signal qui m'a alerté, c'est qu'à la palpation, la zone lombaire ne présentait pas la restriction attendue, alors que le patient décrivait une douleur qui augmentait après les repas. Ce détail verbal ne collait pas avec mon hypothèse mécanique. J'ai réorienté mon examen vers une piste plus viscérale, et la suite du soin l'a confirmé."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous repérez le signal et mesurez le changement de cap.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">3</div><h4>ANALYSE TRANSFORMATRICE</h4></div>
+                    <div class="niveau-subtitle">Vous creusez : vous comprenez comment savoir et perception dialoguent en temps réel.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous explorez le mécanisme du "dual process" : comment votre raisonnement analytique (théorie, protocole) et votre perception intuitive (signaux du terrain) se confrontent et s'enrichissent, et comment vous avez assumé le changement face au patient.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous comprenez la coexistence de deux modes de pensée (rapide/intuitif et lent/analytique)</li>
+                            <li>Vous analysez comment vous avez fait confiance à votre intuition SANS abandonner la rigueur</li>
+                            <li>Vous explorez ce que vous avez ressenti en changeant de cap (doute, inconfort, lucidité)</li>
+                            <li>Vous décrivez comment vous l'avez communiqué au patient avec transparence</li>
+                            <li>Vous voyez que reconnaître son erreur en direct est une force, pas une faiblesse</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous n'érigez pas encore cette flexibilité en définition de l'expertise</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "J'ai compris que deux modes de pensée coexistaient en moi : un mode analytique qui appliquait mon hypothèse de départ, et un mode plus intuitif qui captait que 'quelque chose clochait'. Au lieu d'écraser cette intuition pour 'sauver' mon plan, je l'ai écoutée et je l'ai confrontée à mes connaissances : qu'est-ce qui, théoriquement, pourrait expliquer ce signal ? C'est ce dialogue qui m'a fait basculer. J'ai ressenti un inconfort à abandonner mon plan, mais je l'ai assumé devant le patient en lui disant simplement que j'affinais mon approche. Reconnaître en direct que je faisais fausse route a demandé du courage, mais c'était la bonne décision."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous comprenez le dialogue savoir/perception et assumez le changement.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">4</div><h4>INTÉGRATION / EXPERTISE</h4></div>
+                    <div class="niveau-subtitle">Vous maîtrisez : vous reliez la flexibilité cognitive à la définition même de l'expertise.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous montrez que la véritable expertise clinique n'est pas l'infaillibilité mais la <strong>capacité à réviser son raisonnement en temps réel</strong>, et vous l'intégrez dans votre identité de praticien autonome.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous définissez l'expertise comme une adaptabilité, pas une certitude</li>
+                            <li>Vous reliez cette flexibilité à la sécurité et au bénéfice du patient</li>
+                            <li>Vous voyez que l'expert doute mieux que le débutant, et plus vite</li>
+                            <li>Vous projetez cette posture dans toute votre future pratique</li>
+                            <li>Vous intégrez que rester rigide par orgueil mettrait le patient en danger</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Cette expérience a redéfini ma vision de l'expertise. Je croyais qu'un bon praticien était celui qui avait le bon diagnostic du premier coup. Je comprends maintenant que l'expert n'est pas infaillible : il est surtout capable de détecter vite qu'il se trompe et de réviser son raisonnement sans s'accrocher à son ego. La flexibilité cognitive — tenir une hypothèse tout en restant prêt à l'abandonner devant un signal contraire — voilà le cœur de l'expertise. Rester rigide par orgueil mettrait mes patients en danger. Demain, en autonomie, ma valeur ne tiendra pas à ne jamais me tromper, mais à savoir me corriger en temps réel, pour le bien du patient."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous reliez la flexibilité cognitive à l'expertise clinique.</div>
+                </div>
+            </div>
+
+            <!-- DOMAINE 2 -->
+            <div class="domaine d2">
+                <div class="domaine-header">
+                    <div class="domaine-icon">💫</div>
+                    <h2>Domaine 2 : Psychosomatique & Émotions-Ressources</h2>
+                </div>
+
+                <div class="questions">
+                    <h4>❓ Questions de guidage</h4>
+                    <ol>
+                        <li>Identifie une situation face à un patient particulièrement chargé émotionnellement ou hyperalgique.</li>
+                        <li>Quelles résonances ce patient a-t-il provoquées chez toi (agacement, empathie excessive, impuissance) ?</li>
+                        <li>Comment as-tu pris conscience que ton propre état interne influençait l'efficacité de tes techniques sur ce patient ?</li>
+                        <li>Comment as-tu mobilisé tes émotions pour adapter ta posture et sécuriser l'alliance thérapeutique ?</li>
+                        <li>Dans ta future pratique, comment comptes-tu te protéger sans pour autant devenir insensible ?</li>
+                    </ol>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">1</div><h4>RÉCIT DESCRIPTIF</h4></div>
+                    <div class="niveau-subtitle">Vous décrivez le patient chargé sans analyser vos propres résonances.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous décrivez la situation et l'état du patient, sans explorer ce que cela a déclenché en vous ni l'effet de votre état sur le soin.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous décrivez le patient ("Une patiente très angoissée et très douloureuse")</li>
+                            <li>Vous notez que c'était difficile</li>
+                            <li>Vous restez centré(e) sur le patient, pas sur vous</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous ne nommez pas vos résonances émotionnelles</li>
+                            <li>Vous ne reliez pas votre état à l'efficacité du soin</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "J'ai reçu une patiente très angoissée, hyperalgique, qui pleurait beaucoup. C'était une consultation difficile à gérer."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous décrivez le patient sans analyser vos résonances.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">2</div><h4>CONSTAT / BILAN</h4></div>
+                    <div class="niveau-subtitle">Vous identifiez vos résonances et mesurez leur impact sur le soin.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous nommez ce que le patient a déclenché en vous (agacement, empathie excessive, impuissance) et vous constatez que votre état a influencé vos techniques.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous nommez votre résonance ("Je me suis senti impuissant", "J'ai ressenti de l'agacement")</li>
+                            <li>Vous constatez l'effet sur votre geste ("Mes mains étaient plus crispées, moins à l'écoute")</li>
+                            <li>Vous mesurez l'impact sur le soin ("Le traitement était moins efficace")</li>
+                            <li>Vous faites le lien entre votre état et le déroulé</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous ne comprenez pas encore comment transformer cette émotion en ressource</li>
+                            <li>Vous ne projetez pas de stratégie de protection</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Face à cette patiente, j'ai ressenti une forte impuissance, presque de l'agacement de ne pas réussir à la soulager. Et j'ai remarqué que cet état me rendait moins disponible : mes mains étaient plus crispées, mon écoute palpatoire moins fine. Mon propre stress diminuait l'efficacité de mes techniques."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous nommez vos résonances et mesurez leur impact.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">3</div><h4>ANALYSE TRANSFORMATRICE</h4></div>
+                    <div class="niveau-subtitle">Vous creusez : vous mobilisez vos émotions comme ressources pour ajuster votre posture.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous explorez comment vos émotions, une fois reconnues, deviennent des informations sur le patient et des leviers pour adapter votre posture et sécuriser l'alliance.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous comprenez que votre impuissance reflète peut-être celle du patient (résonance)</li>
+                            <li>Vous transformez l'émotion en information clinique ("Mon agacement me dit que la demande est ailleurs")</li>
+                            <li>Vous décrivez un ajustement conscient de posture ("J'ai ralenti, j'ai d'abord accueilli sa détresse")</li>
+                            <li>Vous reliez cet ajustement à la sécurisation de l'alliance</li>
+                            <li>Vous distinguez ressentir l'émotion et être submergé par elle</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous n'avez pas encore construit une stratégie durable de protection pour votre carrière</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "En analysant, j'ai compris que mon impuissance était en partie une résonance : je ressentais ce que la patiente vivait. Au lieu de la subir, j'en ai fait une information : son corps hyperalgique n'attendait pas d'abord une technique, mais d'être entendu. J'ai donc consciemment changé de posture : j'ai ralenti, posé mes mains sans viser de résultat immédiat, et j'ai d'abord accueilli sa détresse. L'alliance s'est sécurisée, son corps s'est apaisé, et mes techniques sont alors devenues efficaces. J'ai appris à ressentir mes émotions sans me laisser submerger : les sentir m'informe, m'y noyer me paralyse."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous mobilisez vos émotions comme ressources cliniques.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">4</div><h4>INTÉGRATION / EXPERTISE</h4></div>
+                    <div class="niveau-subtitle">Vous maîtrisez : vous construisez un équilibre durable entre présence et protection.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous montrez que la gestion psychosomatique est une <strong>compétence clinique centrale</strong> et vous élaborez une stratégie pour rester pleinement présent aux patients tout en vous protégeant de l'épuisement.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous pensez la juste distance thérapeutique (ni fusion, ni froideur)</li>
+                            <li>Vous identifiez des moyens concrets de vous protéger (rituels, supervision, hygiène émotionnelle)</li>
+                            <li>Vous reliez cet équilibre à la durabilité de votre future carrière</li>
+                            <li>Vous comprenez qu'un praticien épuisé ne soigne plus bien</li>
+                            <li>Vous intégrez que se protéger n'est pas se couper, mais se préserver pour mieux donner</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Cette expérience m'a fait comprendre un enjeu majeur de toute ma future carrière : trouver la juste distance thérapeutique. Trop de fusion émotionnelle, et je m'épuise et perds mon discernement ; trop de froideur, et je perds l'alliance qui soigne. Je veux rester pleinement présent à mes patients SANS absorber toute leur souffrance. Pour ça, je compte mettre en place des moyens concrets : des rituels de 'dépose' entre deux patients, de la supervision pour parler des cas lourds, une hygiène émotionnelle réelle. Car un praticien épuisé ne soigne plus personne. Me protéger n'est pas me couper de mes patients : c'est me préserver pour pouvoir continuer à leur donner le meilleur, année après année."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous construisez un équilibre durable présence/protection.</div>
+                </div>
+            </div>
+
+            <!-- DOMAINE 3 -->
+            <div class="domaine d3">
+                <div class="domaine-header">
+                    <div class="domaine-icon">🎓</div>
+                    <h2>Domaine 3 : La posture de transmission (tutorat des A3)</h2>
+                </div>
+
+                <div class="questions">
+                    <h4>❓ Questions de guidage</h4>
+                    <ol>
+                        <li>Raconte une consultation partagée où tu devais intégrer un étudiant de A3.</li>
+                        <li>A-t-il été difficile de lui laisser de la place sans perdre le fil de ton propre raisonnement ?</li>
+                        <li>En quoi le fait de devoir vulgariser et verbaliser tes hypothèses pour le A3 t'a-t-il aidé à y voir plus clair toi-même ?</li>
+                        <li>Comment as-tu ajusté ta communication pour valoriser le A3 devant le patient tout en gardant le leadership du soin ?</li>
+                        <li>Quelles leçons tires-tu de cette expérience pour tes futures collaborations interprofessionnelles ?</li>
+                    </ol>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">1</div><h4>RÉCIT DESCRIPTIF</h4></div>
+                    <div class="niveau-subtitle">Vous décrivez la consultation partagée sans l'analyser.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous décrivez la présence de l'A3 et le déroulé, sans explorer ce que cette situation de transmission a produit sur votre raisonnement ou votre posture.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous décrivez la situation ("J'avais un A3 avec moi en consultation")</li>
+                            <li>Vous notez que c'était nouveau ou inhabituel</li>
+                            <li>Vous restez sur le récit</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous n'analysez pas la difficulté de partager le soin</li>
+                            <li>Vous ne reliez pas la verbalisation à votre propre clarté</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "J'avais un étudiant de 3e année avec moi pendant la consultation. Il observait et je devais l'intégrer. C'était une situation nouvelle pour moi."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous décrivez la situation sans l'analyser.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">2</div><h4>CONSTAT / BILAN</h4></div>
+                    <div class="niveau-subtitle">Vous constatez la difficulté de partager et mesurez l'effet de la verbalisation.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous identifiez la tension entre laisser de la place à l'A3 et garder le fil de votre raisonnement, et vous constatez ce que la verbalisation de vos hypothèses a produit.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous constatez la difficulté ("J'avais du mal à expliquer et à raisonner en même temps")</li>
+                            <li>Vous mesurez l'effet de devoir verbaliser ("En lui expliquant, j'ai dû clarifier ma pensée")</li>
+                            <li>Vous remarquez ce que ça a changé pour vous</li>
+                            <li>Vous distinguez ce qui a été facile de ce qui a été difficile</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous n'analysez pas en profondeur pourquoi enseigner clarifie</li>
+                            <li>Vous ne reliez pas cela à l'interprofessionnalité future</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Au début, j'avais du mal à mener mon raisonnement ET à expliquer en même temps : je perdais parfois le fil. Mais j'ai constaté quelque chose d'intéressant : en devant verbaliser mes hypothèses pour l'A3, j'étais obligé de les rendre claires et logiques. Ça m'a forcé à structurer ce qui, d'habitude, restait implicite dans ma tête."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous constatez la difficulté et l'effet clarifiant de la verbalisation.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">3</div><h4>ANALYSE TRANSFORMATRICE</h4></div>
+                    <div class="niveau-subtitle">Vous creusez : vous comprenez comment transmettre clarifie votre propre raisonnement.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous explorez pourquoi le fait d'enseigner révèle et structure votre savoir implicite, et comment vous avez équilibré valorisation de l'A3 et leadership du soin face au patient.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous comprenez que verbaliser transforme un savoir intuitif en savoir explicite</li>
+                            <li>Vous analysez les "trous" que l'enseignement a révélés dans votre raisonnement</li>
+                            <li>Vous décrivez comment vous avez valorisé l'A3 devant le patient (sans le déstabiliser)</li>
+                            <li>Vous expliquez comment vous avez gardé le leadership et la sécurité du soin</li>
+                            <li>Vous voyez l'enseignement comme un miroir de votre propre niveau</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous n'élargissez pas encore cela à votre future posture interprofessionnelle</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "J'ai compris que verbaliser pour l'A3 me forçait à transformer un savoir intuitif (que je 'sentais' sans le formuler) en un savoir explicite et transmissible. Et là, surprise : certains de mes raisonnements, une fois dits à voix haute, révélaient des trous ou des automatismes que je n'avais jamais questionnés. Enseigner m'a servi de miroir. Côté patient, j'ai fait attention à valoriser l'A3 ('mon collègue va vous expliquer ce qu'il observe') tout en gardant clairement le leadership et la responsabilité du soin, pour que le patient se sente en sécurité. J'ai trouvé l'équilibre entre donner une place et rester garant."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous comprenez comment transmettre clarifie votre raisonnement.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">4</div><h4>INTÉGRATION / EXPERTISE</h4></div>
+                    <div class="niveau-subtitle">Vous maîtrisez : vous reliez la transmission à votre future collaboration interprofessionnelle.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous montrez que savoir transmettre, expliciter son raisonnement et coordonner une action partagée est une <strong>compétence professionnelle</strong> qui fonde vos futures collaborations interprofessionnelles.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous reliez la verbalisation au travail en équipe pluridisciplinaire</li>
+                            <li>Vous voyez que savoir expliquer son raisonnement est clé pour coopérer avec d'autres soignants</li>
+                            <li>Vous comprenez que transmettre développe l'humilité et l'écoute</li>
+                            <li>Vous projetez cette posture dans des situations interpro (médecins, kinés, etc.)</li>
+                            <li>Vous intégrez que le soin de demain est collectif, pas solitaire</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Cette expérience de tutorat dépasse largement la relation avec l'A3 : elle me prépare à toute ma vie de collaboration. Savoir rendre mon raisonnement clair et explicite, c'est exactement ce dont j'aurai besoin pour échanger avec un médecin, un kiné ou tout autre soignant autour d'un patient commun. Transmettre m'a aussi appris l'humilité : on ne peut pas guider quelqu'un en l'écrasant, il faut écouter son point de vue. Je comprends que le soin de demain n'est pas un acte solitaire mais une coordination collective, et que ma capacité à verbaliser, valoriser l'autre et garder le cap sera déterminante dans le parcours de soins de mes patients."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous reliez la transmission à la collaboration interprofessionnelle.</div>
+                </div>
+            </div>
+
+            <!-- DOMAINE 4 -->
+            <div class="domaine d4">
+                <div class="domaine-header">
+                    <div class="domaine-icon">🛡️</div>
+                    <h2>Domaine 4 : Traitement des critiques & Identité Pro</h2>
+                </div>
+
+                <div class="questions">
+                    <h4>❓ Questions de guidage</h4>
+                    <ol>
+                        <li>Quel retour d'évaluation (issu d'un tuteur, d'un patient ou d'un bilan de semestre) a été le plus difficile à digérer cette année ?</li>
+                        <li>Quelle a été ta première réaction face à cette critique (rejet, justification, dévalorisation) ?</li>
+                        <li>En déconstruisant cette critique à froid, quelle part de vérité y as-tu trouvée concernant un de tes "angles morts" ?</li>
+                        <li>Quelle action correctrice profonde as-tu entreprise pour modifier ce schéma ?</li>
+                        <li>En assumant cette zone de vulnérabilité, comment affirmes-tu aujourd'hui ton identité de futur ostéopathe ?</li>
+                    </ol>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">1</div><h4>RÉCIT DESCRIPTIF</h4></div>
+                    <div class="niveau-subtitle">Vous racontez la critique et votre réaction émotionnelle, sans l'analyser.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous décrivez le retour reçu et le fait qu'il a été difficile, sans explorer votre mécanisme de réaction ni la part de vérité qu'il contenait.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous décrivez la critique ("Mon tuteur m'a dit que je n'écoutais pas assez le patient")</li>
+                            <li>Vous exprimez que ça a été dur</li>
+                            <li>Vous restez sur le récit et l'émotion brute</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous ne nommez pas votre mécanisme de réaction</li>
+                            <li>Vous ne cherchez pas la part de vérité</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Lors du bilan de semestre, mon tuteur m'a dit que je coupais souvent la parole aux patients. Ça a été dur à entendre, j'ai mal vécu ce retour."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous racontez la critique sans l'analyser.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">2</div><h4>CONSTAT / BILAN</h4></div>
+                    <div class="niveau-subtitle">Vous identifiez votre première réaction et commencez à la reconnaître.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous nommez votre mécanisme de défense face à la critique (rejet, justification, dévalorisation) et vous prenez du recul sur cette première réaction.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous nommez votre réaction ("Ma première réaction a été de me justifier", "Je me suis dévalorisé")</li>
+                            <li>Vous reconnaissez ce mécanisme avec honnêteté</li>
+                            <li>Vous mesurez l'écart entre la réaction à chaud et l'analyse à froid</li>
+                            <li>Vous commencez à accepter que la critique mérite examen</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous n'avez pas encore identifié votre angle mort précis</li>
+                            <li>Vous n'avez pas mis en place d'action correctrice</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Ma première réaction a été de me justifier intérieurement : 'mais si, j'écoute, c'est juste que je veux être efficace'. J'étais sur la défensive. En prenant du recul, j'ai reconnu que cette justification était un réflexe de protection, et que le simple fait d'être autant sur la défensive montrait que la critique touchait quelque chose de vrai."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous identifiez votre réaction et commencez à la reconnaître.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">3</div><h4>ANALYSE TRANSFORMATRICE</h4></div>
+                    <div class="niveau-subtitle">Vous creusez : vous trouvez la part de vérité et entreprenez une action correctrice.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous déconstruisez la critique à froid pour y identifier un angle mort réel, et vous décrivez une action correctrice profonde pour modifier ce schéma.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous identifiez précisément votre angle mort ("Je remplis les silences par anxiété de performance")</li>
+                            <li>Vous comprenez l'origine du schéma ("Mon besoin de prouver ma compétence")</li>
+                            <li>Vous décrivez une action concrète et profonde ("Je m'entraîne à laisser le silence, à compter avant de parler")</li>
+                            <li>Vous reliez cette action à un vrai changement, pas un correctif de surface</li>
+                            <li>Vous vivez la critique comme une information précieuse</li>
+                        </ul>
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✗ Ce qui manque :</h5>
+                        <ul class="non">
+                            <li>Vous n'avez pas encore relié cela à l'affirmation de votre identité professionnelle</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "En déconstruisant la critique à froid, j'ai trouvé sa part de vérité : je coupe effectivement la parole, mais j'ai compris POURQUOI. Ce n'est pas que je me désintéresse du patient, c'est que les silences m'angoissent : je crains de paraître incompétent si je ne 'fais' pas quelque chose. Mon angle mort, c'est cette anxiété de performance qui me pousse à remplir l'espace. L'action que j'ai entreprise n'est pas un correctif de surface : je travaille sur ma tolérance au silence, je m'entraîne consciemment à laisser respirer la conversation, à accueillir un blanc comme un espace pour le patient. C'est un travail de fond sur mon rapport à la performance."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous trouvez votre angle mort et agissez en profondeur.</div>
+                </div>
+
+                <div class="niveau">
+                    <div class="niveau-titre"><div class="niveau-numero">4</div><h4>INTÉGRATION / EXPERTISE</h4></div>
+                    <div class="niveau-subtitle">Vous maîtrisez : vous faites de votre vulnérabilité assumée le socle de votre identité.</div>
+                    <div class="niveau-definition">
+                        <strong>Définition</strong>
+                        Vous montrez qu'accueillir la critique et assumer ses zones de vulnérabilité est une <strong>marque de maturité professionnelle</strong>, et vous en faites un fondement de votre identité de futur ostéopathe.
+                    </div>
+                    <div class="indicateurs">
+                        <h5>✓ Vous êtes à ce niveau si :</h5>
+                        <ul>
+                            <li>Vous voyez la capacité à se remettre en question comme une force identitaire</li>
+                            <li>Vous reliez l'accueil de la critique à la sécurité et au respect du patient</li>
+                            <li>Vous comprenez qu'une identité solide n'est pas une identité sans failles, mais une identité lucide</li>
+                            <li>Vous projetez cette posture réflexive dans toute votre carrière</li>
+                            <li>Vous intégrez que reconnaître ses limites inspire confiance, pas méfiance</li>
+                        </ul>
+                    </div>
+                    <div class="exemple">
+                        <strong>📌 Exemple</strong>
+                        "Ce travail sur la critique a profondément affirmé mon identité de futur ostéopathe. J'ai compris qu'une identité professionnelle solide n'est pas une identité sans failles ni sans doutes : c'est une identité lucide, capable de se regarder en face et de se corriger. Ma vulnérabilité assumée — reconnaître que j'ai une anxiété de performance — n'affaiblit pas ma confiance, elle la fonde sur du réel. Je sais maintenant que cette capacité à accueillir la critique sans m'effondrer ni me braquer me suivra toute ma carrière, et qu'elle protège mes patients de mes angles morts. Le praticien que je veux être n'est pas celui qui prétend tout maîtriser, mais celui qui reste capable d'apprendre de chaque retour, toute sa vie. C'est ça, ma maturité."
+                    </div>
+                    <div class="curseur">➜ Vous êtes à ce niveau si vous faites de votre vulnérabilité assumée le socle de votre identité.</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <p><strong>📖 Comment utiliser ce document</strong></p>
+            <p>Pour chaque domaine, répondez aux 5 questions de guidage. Ensuite, lisez les 4 niveaux d'autoévaluation et positionnez-vous honnêtement. Vous ne serez pas au même niveau dans tous les domaines — c'est normal en A4 ! L'important, c'est de comprendre où vous êtes et où vous pouvez progresser.</p>
+            <p style="margin-top: 20px; font-size: 0.9em; color: #999;">Portfolio A4 — Formation Ostéopathie | Année 4 : L'Autonomie</p>
+        </div>
+    </div>
+</body>
+</html>
